@@ -42,13 +42,13 @@ This happens 3(or however many times the RETRY_COUNT config defines it). If the 
 Messages are put into the dead set when they fail to successfully process even after however many times the RETRY_COUNT defines it.
 You can retry messages from the dead set queue by making an API call to the actor.
 
-#### Peaking and Replaying DeadSet
+#### Peaking, Replaying and Deleting DeadSet
 
 DeadSet is the last place a message can reach in its life cycle because of failures.
 Ziggurat does not automatically retry the messages in the dead set as it could be due to a bug in the mapper-function and the
 user can trigger the retry of messages once the problem has been fixed.
 
-There are two built-in APIs to view and trigger retry on the DeadSet:
+There are three built-in APIs to view and trigger retry on the DeadSet:
 
   Assuming your stream routes are defined as follows:
   ```clojure
@@ -97,7 +97,34 @@ There are two built-in APIs to view and trigger retry on the DeadSet:
    - `stream-id-*` is the topic entity of your actor
    - `outbound-channel` is the channel on topic-entity `stream-id-2`
 
-**You cannot get/replay a specific message**
+3. Delete: A DELETE API where you delete the last `N` messages from the
+   DeadSet queue.
+
+  - *This feature is available in ziggurat version >= `2.8.0`*
+  - For deleting messages from an actor without channels
+  ```
+  curl -X DELETE \
+  http://localhost:8010/v1/dead_set \
+  -H 'content-type: application/json' \
+  -d '{"count":"10", "topic-entity":"booking"}'
+  ```
+
+  - For deleteing messages from an actor with channels
+  ```
+  curl -X DELETE \
+  http://localhost:8010/v1/dead_set \
+  -H 'content-type: application/json' \
+  -d '{"count":"10", "topic-entity":"booking", "channel": "dss-outbound"}'
+  ```
+
+  where
+    - `10` is the number of messages you wish to retry
+    - `8010` is the port that is listening to the HTTP requests
+    - `booking` is the topic entity of your actor
+    - `dss-outbound` is the channel on topic-entity `booking`
+
+
+**You cannot get/replay/delete a specific message**
 
 #### What happens when the actor goes down
 
