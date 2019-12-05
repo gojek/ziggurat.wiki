@@ -1,12 +1,12 @@
-#Ziggurat Release Notes
+# Ziggurat Release Notes
 
-##Features added in 3.1.0
+## Features added in 3.1.0
  1. Support for Opentracing, where default implementation is Jaeger
  2. JSON messages can be consumed using JSON middleware
  3. Provides a `report-histogram` alias for `report-time` method
  4. Reintroduces the older metrics format. Ziggurat now pushes metrics in both formats (older and Prometheus like). This makes this release backward compatible with 2.x.x for metrics.
 
-##Features added in 3.0.0
+## Features added in 3.0.0
 
 
 1. Updates Kafka streams 1.1.1 -> 2.1.0
