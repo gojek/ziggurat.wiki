@@ -1,6 +1,7 @@
   * [Home](./Home)
   * [Getting Started](./Getting-Started)
   * [Release Notes](./Release-Notes)
+  * [Upgrade Guide](./Upgrade-guide)
   * [Documentation to be added](./Documentation-to-be-added)
   * Use Cases
     * [Nearby Driver Service](./Use-Cases%3ANearby-Driver-Service)
