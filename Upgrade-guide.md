@@ -1,6 +1,6 @@
-Upgrade Guide for Ziggurat 4.0.0
+## Upgrade Guide for Ziggurat 4.0.0
 
-Breaking changes
+### Breaking changes
 
 The stream handler function now accepts a map which contains both the message and the kafka metadata
 
