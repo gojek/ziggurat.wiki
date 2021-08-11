@@ -1,12 +1,23 @@
-## Upgrade Guide for Ziggurat 4.0.0
+Upgrade Guide for Ziggurat 4.0.0
 
-### Breaking changes
-- The stream handler function now accepts a map which contains both the message and the kafka metadata 
-`{ :topic <string> 
-   :partition <int> 
-   :timesamp <long> }`
-- The handler signature still remains the same as before `(fn [m] ...)`, but the argument `m` is clojure map with 2 keys `:metadata` and `:message`. The `:message` is the byte value of the message that is sent through kafka and the `:metadata` contains a clojure map with the kafka metadata.
+Breaking changes
 
+The stream handler function now accepts a map which contains both the message and the kafka metadata
+
+```
+{ :topic <string>   
+  :partition <int>   
+  :timesamp <long> }
+```
+
+The handler signature still remains the same as before `(fn [m] ...)` , but the argument m is a clojure map with 2 keys :metadata and :message. The :message is the byte value of the message that is present on kafka and the :metadata contains a clojure map with the kafka metadata.
+
+```
+{ :message <byte array> 
+  :metadata { :topic "x-log" 
+              :partition 1 
+              :timestamp 1234567890}}
+```
 
 
 ## Upgrade Guide for Ziggurat 3.1.0
