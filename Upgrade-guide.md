@@ -10,7 +10,7 @@ The stream handler function now accepts a map which contains both the message an
   :timesamp <long> }
 ```
 
-The handler signature still remains the same as before `(fn [m] ...)` , but the argument m is a clojure map with 2 keys :metadata and :message. The :message is the byte value of the message that is present on kafka and the :metadata contains a clojure map with the kafka metadata.
+The handler signature still remains the same as before `(fn [m] ...)` , but the argument m is a clojure map with 2 keys `:metadata` and `:message`. The `:message` is the byte value of the message that is present on kafka and the `:metadata` contains a clojure map with the kafka metadata.
 
 ```
 { :message <byte array> 
